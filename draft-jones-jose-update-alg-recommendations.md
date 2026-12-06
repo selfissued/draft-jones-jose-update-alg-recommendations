@@ -308,6 +308,23 @@ All of the deprecations and changes made by this specification
 are motivated by the security considerations and requirements described by
 the documents providing rationale informing the deprecations and changes.
 
+## Threats and Urgencies
+
+Some of the threats facing these algorithms, ranked by urgency, are:
+
+1. Future attack improvements can expose encrypted traffic recorded today
+   ("store now, encrypt later"),
+   therefore key agreement (ECDH) is the most urgent.
+
+2. Long-lived signing keys (e.g., CA, trust anchor, or issuer keys) come next.
+   In line with this, Chrome is planning to distrust P-256 CA keys in March, 2027
+   {{Chrome.P-256}}.
+
+3. Keys bound to a device or a single presentation
+   (e.g., SD-JWT key binding, mdoc device authentication)
+   must be attacked one key at a time and within their lifetime,
+   and so are less urgent unless specific threats to particular uses are anticipated.
+
 
 # IANA Considerations {#iana}
 
@@ -329,6 +346,10 @@ so readers can trace the new status.
 
 # Acknowledgments
 {:numbered="false"}
+
+The authors wish to thank
+Andrea Moro
+for his contributions to the specification.
 
 This work was supported by Fondazione Bruno Kessler (FBK).
 
