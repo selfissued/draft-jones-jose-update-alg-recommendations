@@ -2,7 +2,7 @@
 
 
 
-JOSE                                                         M. B. Jones
+Javascript Object Signing and Encryption                     M. B. Jones
 Internet-Draft                                    Self-Issued Consulting
 Updates: 7518, 8037, 8230, 8812, 9053, 9864 (if               J. Bradley
          approved)                                                Yubico
@@ -40,8 +40,9 @@ About This Document
    https://datatracker.ietf.org/doc/draft-jones-jose-update-alg-
    recommendations/.
 
-   Discussion of this document takes place on the JOSE Working Group
-   mailing list (mailto:jose@ietf.org), which is archived at
+   Discussion of this document takes place on the Javascript Object
+   Signing and Encryption Working Group mailing list
+   (mailto:jose@ietf.org), which is archived at
    https://mailarchive.ietf.org/arch/browse/jose/.  Subscribe at
    https://www.ietf.org/mailman/listinfo/jose/.
 
