@@ -2,7 +2,7 @@
 title: "Updating JOSE and COSE Algorithm Recommendations"
 abbrev: "Updating JOSE & COSE Alg Recommendations"
 category: std
-updates: 7518, 8037, 8230, 8812, 9053, 9864
+updates: 7518, 7519, 8037, 8230, 8812, 9053, 9864
 
 docname: draft-jones-jose-update-alg-recommendations-latest
 submissiontype: IETF
@@ -45,6 +45,7 @@ author:
 
 normative:
   RFC7518:
+  RFC7519:
   RFC8032:
   RFC8037:
   RFC8230:
@@ -54,6 +55,7 @@ normative:
 
 informative:
   RFC9964:
+  I-D.ietf-jose-deprecate-none-rsa15:
 
   IANA.JOSE:
      author:
@@ -128,10 +130,10 @@ CBOR Object Signing and Encryption (COSE)
 that have been determined to have been weakened since their initial registrations.
 It also updates key size requirements for specific algorithms.
 
-This specification updates RFCs 7518, 8037, 8230, 8812, 9053, and 9864,
-deprecating algorithms and elliptic curves defined by them
+This specification updates RFCs 7518, 7519, 8037, 8230, 8812, 9053, and 9864
+by deprecating algorithms and elliptic curves defined and used by them
 that are no longer recommended for use
-and updates key size requirements
+and raising the minimum RSA modulus size
 according to current guidance by government and industry bodies.
 
 --- middle
@@ -154,7 +156,7 @@ CBOR Object Signing and Encryption (COSE)
 algorithms and elliptic curves
 that have been determined to have been weakened since their initial registrations
 or are no longer considered fit for purpose by pertinent authorities.
-It also updates key size requirements for specific algorithms.
+It also raises the minimum RSA modulus size.
 
 This specification is about what to no longer do.
 Making recommendations about what to do instead,
@@ -168,7 +170,7 @@ for specific purposes is out of scope.
 
 # Deprecated Algorithms {#algs}
 
-This section deprecates algorithms for use with JOSE and COSE.
+This section deprecates specific algorithms for use with JOSE and COSE.
 All of these changes are informed by the guidance in
 {{NSA.CNSA.2015}} and {{NSA.PQ.Actions}}.
 
@@ -182,7 +184,19 @@ In the tables,
 | Registry | Algorithm Name | Algorithm Description | Reference |
 |----------|----------------|-----------------------|-----------|
 | JOSE | ES256 | ECDSA using P-256 and SHA-256 | {{RFC7518}} |
-| COSE | ES256 | ECDSA using secp256k1 curve and SHA-256 | {{RFC9864}} |
+| COSE | ESP256 | ECDSA using P-256 curve and SHA-256 | {{RFC9864}} |
+
+### Removing RFC 7519 Recommendation for ES256
+
+This sentence is removed from {{Section 8 of RFC7519}} (Implementation Requirements):
+
+{:quote}
+> It is RECOMMENDED that implementations also support
+> RSASSA-PKCS1-v1_5 with the SHA-256 hash algorithm ("RS256") and
+> ECDSA using the P-256 curve and the SHA-256 hash algorithm ("ES256").
+
+Note that the removal of the "RS256" recommendation aligns with
+{{I-D.ietf-jose-deprecate-none-rsa15}}.
 
 ## ECDSA with secp256k1
 
@@ -201,7 +215,7 @@ In the tables,
 
 # Deprecated Elliptic Curves {#curves}
 
-This section deprecates elliptic curves for use with COSE and JOSE.
+This section deprecates specific elliptic curves for use with COSE and JOSE.
 All of these changes are informed by the guidance in
 {{NSA.CNSA.2015}} and {{NSA.PQ.Actions}}.
 
@@ -249,9 +263,9 @@ ECDH key agreement using the X25519 curve.
 Performing ECDH with either of these now deprecated curves is likewise deprecated.
 
 
-# Requiring 3K RSA Keys or Larger {#rsa3k}
+# Requiring RSA Modulus of at Least 3072 Bits {#rsa3k}
 
-For all uses of RSA algorithms in {{RFC7518}}, {{RFC8230}, and {{RFC8812}},
+For all uses of RSA algorithms in {{RFC7518}}, {{RFC8230}}, and {{RFC8812}},
 the specifications include the requirement:
 
 {:quote}
@@ -260,9 +274,33 @@ the specifications include the requirement:
 This specification replaces that requirement in all cases with:
 
 {:quote}
-> A key of size 3072 bits or larger MUST be used with these algorithms.
+> A modulus of size 3072 bits or larger MUST be used with these algorithms.
 
 This change is informed by the guidance in {{NSA.CNSA.2015}} and {{NSA.PQ.Actions}}.
+
+Note also that {{I-D.ietf-jose-deprecate-none-rsa15}} is deprecating "RSA1_5"
+and this draft does not change that.
+
+## Updating RFC 8230 Strength Comparison
+
+This paragraph in {{Section 6.1 of RFC8230}} (Key Size Security Considerations):
+
+{:quote}
+> A key size of 2048 bits or larger MUST be used with these algorithms.
+> This key size corresponds roughly to the same strength as provided by
+> a 128-bit symmetric encryption algorithm.  Implementations SHOULD be
+> able to encrypt and decrypt with modulus between 2048 and 16K bits in length.
+> Applications can impose additional restrictions on the length of the modulus.
+
+is replaced by the following paragraph:
+
+{:quote}
+> A modulus of size 3072 bits or larger MUST be used with these algorithms.
+> This corresponds roughly to the same strength as provided by
+> a 128-bit symmetric encryption algorithm.  Implementations SHOULD be
+> able to encrypt and decrypt with a modulus between 3072 and 16K bits in length.
+> Applications can impose additional restrictions on the length of the modulus.
+
 
 # Security Considerations {#security}
 
@@ -284,6 +322,8 @@ The Recommended fields in the {{IANA.COSE}} registries
 for the algorithms in {{algs}} and the elliptic curves in {{curves}}
 are updated to "Deprecated".
 
+Also, please add this RFC (once approved) to each changed row's Reference field
+so readers can trace the new status.
 
 --- back
 
