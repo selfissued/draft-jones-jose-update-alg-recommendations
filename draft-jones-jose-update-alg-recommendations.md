@@ -10,20 +10,20 @@ number:
 date:
 consensus: true
 v: 3
-area: Security
-workgroup: JOSE
+area: "Security"
+workgroup: "Javascript Object Signing and Encryption"
 keyword:
  - Cryptography
  - Cryptographic Agility
  - Post-Quantum
  - Deprecate
 venue:
-  group: JOSE
-  type: Working Group
-  mail: jose@ietf.org
-  arch: https://mailarchive.ietf.org/arch/browse/jose/
-  github: selfissued/draft-jones-jose-update-alg-recommendations
-  latest: https://selfissued.github.io/draft-jones-jose-update-alg-recommendations/draft-jones-jose-update-alg-recommendations.html
+  group: "Javascript Object Signing and Encryption"
+  type: "Working Group"
+  mail: "jose@ietf.org"
+  arch: "https://mailarchive.ietf.org/arch/browse/jose/"
+  github: "selfissued/draft-jones-jose-update-alg-recommendations"
+  latest: "https://selfissued.github.io/draft-jones-jose-update-alg-recommendations/draft-jones-jose-update-alg-recommendations.html"
 
 author:
  -
