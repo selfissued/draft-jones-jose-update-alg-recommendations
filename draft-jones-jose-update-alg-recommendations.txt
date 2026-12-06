@@ -1,0 +1,434 @@
+
+
+
+
+JOSE                                                         M. B. Jones
+Internet-Draft                                    Self-Issued Consulting
+Updates: 7518, 8037, 8230, 8812, 9053, 9864 (if               J. Bradley
+         approved)                                                Yubico
+Intended status: Standards Track                               O. Steele
+Expires: 9 June 2027                                        Tradeverifyd
+                                                         6 December 2026
+
+
+            Updating JOSE and COSE Algorithm Recommendations
+           draft-jones-jose-update-alg-recommendations-latest
+
+Abstract
+
+   Advances in cryptography are continually revealing weaknesses in
+   widely-used cryptographic algorithms.  This specification deprecates
+   specific algorithms and elliptic curves registered for use with JSON
+   Object Signing and Encryption (JOSE) and CBOR Object Signing and
+   Encryption (COSE) that have been determined to have been weakened
+   since their initial registrations.  It also updates key size
+   requirements for specific algorithms.
+
+   This specification updates RFCs 7518, 8037, 8230, 8812, 9053, and
+   9864, deprecating algorithms and elliptic curves defined by them that
+   are no longer recommended for use and updates key size requirements
+   according to current guidance by government and industry bodies.
+
+About This Document
+
+   This note is to be removed before publishing as an RFC.
+
+   The latest revision of this draft can be found at
+   https://selfissued.github.io/draft-jones-jose-update-alg-
+   recommendations/draft-jones-jose-update-alg-recommendations.html.
+   Status information for this document may be found at
+   https://datatracker.ietf.org/doc/draft-jones-jose-update-alg-
+   recommendations/.
+
+   Discussion of this document takes place on the JOSE Working Group
+   mailing list (mailto:jose@ietf.org), which is archived at
+   https://mailarchive.ietf.org/arch/browse/jose/.  Subscribe at
+   https://www.ietf.org/mailman/listinfo/jose/.
+
+   Source for this draft and an issue tracker can be found at
+   https://github.com/selfissued/draft-jones-jose-update-alg-
+   recommendations.
+
+Status of This Memo
+
+   This Internet-Draft is submitted in full conformance with the
+   provisions of BCP 78 and BCP 79.
+
+   Internet-Drafts are working documents of the Internet Engineering
+   Task Force (IETF).  Note that other groups may also distribute
+   working documents as Internet-Drafts.  The list of current Internet-
+   Drafts is at https://datatracker.ietf.org/drafts/current/.
+
+   Internet-Drafts are draft documents valid for a maximum of six months
+   and may be updated, replaced, or obsoleted by other documents at any
+   time.  It is inappropriate to use Internet-Drafts as reference
+   material or to cite them other than as "work in progress."
+
+   This Internet-Draft will expire on 9 June 2027.
+
+Copyright Notice
+
+   Copyright (c) 2026 IETF Trust and the persons identified as the
+   document authors.  All rights reserved.
+
+   This document is subject to BCP 78 and the IETF Trust's Legal
+   Provisions Relating to IETF Documents (https://trustee.ietf.org/
+   license-info) in effect on the date of publication of this document.
+   Please review these documents carefully, as they describe your rights
+   and restrictions with respect to this document.  Code Components
+   extracted from this document must include Revised BSD License text as
+   described in Section 4.e of the Trust Legal Provisions and are
+   provided without warranty as described in the Revised BSD License.
+
+Table of Contents
+
+   1.  Introduction
+   2.  Conventions and Definitions
+   3.  Deprecated Algorithms
+     3.1.  ECDSA with P-256
+     3.2.  ECDSA with secp256k1
+     3.3.  EdDSA with Ed25519
+   4.  Deprecated Elliptic Curves
+     4.1.  P-256 Curve
+     4.2.  secp256k1 Curve
+     4.3.  Ed25519 Curve
+     4.4.  X25519 Curve
+   5.  ECDH and Deprecated Elliptic Curves
+   6.  Requiring 3K RSA Keys or Larger
+   7.  Security Considerations
+   8.  IANA Considerations
+   9.  References
+     9.1.  Normative References
+     9.2.  Informative References
+   Acknowledgments
+   Document History
+   Authors' Addresses
+
+1.  Introduction
+
+   "The Times They Are A-Changin'" - Bob Dylan's anthem from 1964 - is
+   an apt description of the current cryptographic landscape.  The push
+   towards the use of post-quantum cryptography [NIST.PQC]
+   [NSA.CNSA.2.0] is accelerating.  Both government [NSA.Immediate.PQ]
+   [NSA.PQ.Actions] and industry [Anthropic.OpenAI.Advances]
+   [Chrome.P-256] bodies are weighing in.  At the same time, long-
+   standing cryptographic guidance [NSA.CNSA.2015] has also not always
+   been applied.
+
+   This specification deprecates specific JSON Object Signing and
+   Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)
+   algorithms and elliptic curves that have been determined to have been
+   weakened since their initial registrations or are no longer
+   considered fit for purpose by pertinent authorities.  It also updates
+   key size requirements for specific algorithms.
+
+   This specification is about what to no longer do.  Making
+   recommendations about what to do instead, such as recommending the
+   use of particular post-quantum algorithms [RFC9964] for specific
+   purposes is out of scope.
+
+2.  Conventions and Definitions
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in
+   BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+3.  Deprecated Algorithms
+
+   This section deprecates algorithms for use with JOSE and COSE.  All
+   of these changes are informed by the guidance in [NSA.CNSA.2015] and
+   [NSA.PQ.Actions].
+
+   The algorithm registrations in the tables below are to be marked as
+   "Deprecated".  In the tables, "JOSE" refers to the IANA "JSON Web
+   Signature and Encryption Algorithms" registry and "COSE" refers to
+   the IANA "COSE Algorithms" registry.
+
+3.1.  ECDSA with P-256
+
+     +==========+================+=======================+===========+
+     | Registry | Algorithm Name | Algorithm Description | Reference |
+     +==========+================+=======================+===========+
+     | JOSE     | ES256          | ECDSA using P-256 and | [RFC7518] |
+     |          |                | SHA-256               |           |
+     +----------+----------------+-----------------------+-----------+
+     | COSE     | ES256          | ECDSA using secp256k1 | [RFC9864] |
+     |          |                | curve and SHA-256     |           |
+     +----------+----------------+-----------------------+-----------+
+
+                                  Table 1
+
+3.2.  ECDSA with secp256k1
+
+     +==========+================+=======================+===========+
+     | Registry | Algorithm Name | Algorithm Description | Reference |
+     +==========+================+=======================+===========+
+     | JOSE     | ES256K         | ECDSA using secp256k1 | [RFC8812] |
+     |          |                | curve and SHA-256     |           |
+     +----------+----------------+-----------------------+-----------+
+     | COSE     | ES256K         | ECDSA using secp256k1 | [RFC8812] |
+     |          |                | curve and SHA-256     |           |
+     +----------+----------------+-----------------------+-----------+
+
+                                  Table 2
+
+3.3.  EdDSA with Ed25519
+
+      +==========+===========+==========================+===========+
+      | Registry | Algorithm | Algorithm Description    | Reference |
+      |          | Name      |                          |           |
+      +==========+===========+==========================+===========+
+      | JOSE     | Ed25519   | EdDSA using the Ed25519  | [RFC9864] |
+      |          |           | parameter set in         |           |
+      |          |           | Section 5.1 of [RFC8032] |           |
+      +----------+-----------+--------------------------+-----------+
+      | COSE     | Ed25519   | EdDSA using the Ed25519  | [RFC9864] |
+      |          |           | parameter set in         |           |
+      |          |           | Section 5.1 of [RFC8032] |           |
+      +----------+-----------+--------------------------+-----------+
+
+                                  Table 3
+
+4.  Deprecated Elliptic Curves
+
+   This section deprecates elliptic curves for use with COSE and JOSE.
+   All of these changes are informed by the guidance in [NSA.CNSA.2015]
+   and [NSA.PQ.Actions].
+
+   The elliptic curve registrations in the tables below are to be marked
+   as "Deprecated".  In the tables, "JOSE" refers to the IANA "JSON Web
+   Key Elliptic Curve" registry and "COSE" refers to the IANA "COSE
+   Elliptic Curves" registry.
+
+4.1.  P-256 Curve
+
+        +==========+============+====================+===========+
+        | Registry | Curve Name | Curve Description  | Reference |
+        +==========+============+====================+===========+
+        | JOSE     | P-256      | P-256 Curve        | [RFC7518] |
+        +----------+------------+--------------------+-----------+
+        | COSE     | P-256      | NIST P-256 also    | [RFC9053] |
+        |          |            | known as secp256r1 |           |
+        +----------+------------+--------------------+-----------+
+
+                                 Table 4
+
+4.2.  secp256k1 Curve
+
+       +==========+============+======================+===========+
+       | Registry | Curve Name | Curve Description    | Reference |
+       +==========+============+======================+===========+
+       | JOSE     | secp256k1  | SECG secp256k1 curve | [RFC8812] |
+       +----------+------------+----------------------+-----------+
+       | COSE     | secp256k1  | SECG secp256k1 curve | [RFC8812] |
+       +----------+------------+----------------------+-----------+
+
+                                 Table 5
+
+4.3.  Ed25519 Curve
+
+        +==========+============+=====================+===========+
+        | Registry | Curve Name | Curve Description   | Reference |
+        +==========+============+=====================+===========+
+        | JOSE     | Ed25519    | Ed25519 signature   | [RFC8037] |
+        |          |            | algorithm key pairs |           |
+        +----------+------------+---------------------+-----------+
+        | COSE     | Ed25519    | Ed25519 for use w/  | [RFC9053] |
+        |          |            | EdDSA only          |           |
+        +----------+------------+---------------------+-----------+
+
+                                  Table 6
+
+4.4.  X25519 Curve
+
+    +==========+============+=============================+===========+
+    | Registry | Curve Name | Curve Description           | Reference |
+    +==========+============+=============================+===========+
+    | JOSE     | X25519     | X25519 function key pairs   | [RFC8037] |
+    +----------+------------+-----------------------------+-----------+
+    | COSE     | X25519     | X25519 for use w/ ECDH only | [RFC9053] |
+    +----------+------------+-----------------------------+-----------+
+
+                                  Table 7
+
+5.  ECDH and Deprecated Elliptic Curves
+
+   Elliptic Curve Diffie-Hellman (ECDH) key agreement utilizes elliptic
+   curves.  [RFC7518] and [RFC9053] define how to perform ECDH key
+   agreement using the P-256 curve.  [RFC8037] and [RFC9053] define how
+   to perform ECDH key agreement using the X25519 curve.  Performing
+   ECDH with either of these now deprecated curves is likewise
+   deprecated.
+
+6.  Requiring 3K RSA Keys or Larger
+
+   For all uses of RSA algorithms in [RFC7518], [RFC8230], and
+   [RFC8812], the specifications include the requirement:
+
+   |  A key of size 2048 bits or larger MUST be used with these
+   |  algorithms.
+
+   This specification replaces that requirement in all cases with:
+
+   |  A key of size 3072 bits or larger MUST be used with these
+   |  algorithms.
+
+   This change is informed by the guidance in [NSA.CNSA.2015] and
+   [NSA.PQ.Actions].
+
+7.  Security Considerations
+
+   All of the deprecations and changes made by this specification are
+   motivated by the security considerations and requirements described
+   by the documents providing rationale informing the deprecations and
+   changes.
+
+8.  IANA Considerations
+
+   The JOSE Implementation Requirements fields in the [IANA.JOSE]
+   registries "JSON Web Signature and Encryption Algorithms" and "JSON
+   Web Key Elliptic Curve" for the algorithms in Section 3 and the
+   elliptic curves in Section 4 are updated to "Deprecated".
+
+   The Recommended fields in the [IANA.COSE] registries "COSE
+   Algorithms" and "COSE Elliptic Curves" for the algorithms in
+   Section 3 and the elliptic curves in Section 4 are updated to
+   "Deprecated".
+
+9.  References
+
+9.1.  Normative References
+
+   [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
+              Requirement Levels", BCP 14, RFC 2119,
+              DOI 10.17487/RFC2119, March 1997,
+              <https://www.rfc-editor.org/rfc/rfc2119>.
+
+   [RFC7518]  Jones, M., "JSON Web Algorithms (JWA)", RFC 7518,
+              DOI 10.17487/RFC7518, May 2015,
+              <https://www.rfc-editor.org/rfc/rfc7518>.
+
+   [RFC8032]  Josefsson, S. and I. Liusvaara, "Edwards-Curve Digital
+              Signature Algorithm (EdDSA)", RFC 8032,
+              DOI 10.17487/RFC8032, January 2017,
+              <https://www.rfc-editor.org/rfc/rfc8032>.
+
+   [RFC8037]  Liusvaara, I., "CFRG Elliptic Curve Diffie-Hellman (ECDH)
+              and Signatures in JSON Object Signing and Encryption
+              (JOSE)", RFC 8037, DOI 10.17487/RFC8037, January 2017,
+              <https://www.rfc-editor.org/rfc/rfc8037>.
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
+
+   [RFC8230]  Jones, M., "Using RSA Algorithms with CBOR Object Signing
+              and Encryption (COSE) Messages", RFC 8230,
+              DOI 10.17487/RFC8230, September 2017,
+              <https://www.rfc-editor.org/rfc/rfc8230>.
+
+   [RFC8812]  Jones, M., "CBOR Object Signing and Encryption (COSE) and
+              JSON Object Signing and Encryption (JOSE) Registrations
+              for Web Authentication (WebAuthn) Algorithms", RFC 8812,
+              DOI 10.17487/RFC8812, August 2020,
+              <https://www.rfc-editor.org/rfc/rfc8812>.
+
+   [RFC9053]  Schaad, J., "CBOR Object Signing and Encryption (COSE):
+              Initial Algorithms", RFC 9053, DOI 10.17487/RFC9053,
+              August 2022, <https://www.rfc-editor.org/rfc/rfc9053>.
+
+   [RFC9864]  Jones, M.B. and O. Steele, "Fully-Specified Algorithms for
+              JSON Object Signing and Encryption (JOSE) and CBOR Object
+              Signing and Encryption (COSE)", RFC 9864,
+              DOI 10.17487/RFC9864, October 2025,
+              <https://www.rfc-editor.org/rfc/rfc9864>.
+
+9.2.  Informative References
+
+   [Anthropic.OpenAI.Advances]
+              Anthropic and OpenAI, "Joint statement from Anthropic and
+              OpenAI on recent advances in cryptography", December 2026,
+              <https://www.anthropic.com/news/joint-statement-
+              cryptography>.
+
+   [Chrome.P-256]
+              Google, "Keeping HTTPS Connections Safe in Chrome",
+              December 2026, <https://blog.google/security/keeping-
+              https-connections-safe-in-chrome/>.
+
+   [IANA.COSE]
+              IANA, "CBOR Object Signing and Encryption (COSE)", n.d.,
+              <https://www.iana.org/assignments/cose>.
+
+   [IANA.JOSE]
+              IANA, "JSON Object Signing and Encryption (JOSE)", n.d.,
+              <https://www.iana.org/assignments/jose>.
+
+   [NIST.PQC] National Institute of Standards, Computer Security
+              Research Center, "Post-Quantum Cryptography", December
+              2026, <https://csrc.nist.gov/projects/post-quantum-
+              cryptography>.
+
+   [NSA.CNSA.2.0]
+              National Security Agency/Central Security Service,
+              "Commercial National Security Algorithm Suite 2.0", May
+              2025, <https://www.nsa.gov/Resources/CNSA-Suite/>.
+
+   [NSA.CNSA.2015]
+              National Security Agency | Central Security Service,
+              "Commercial National Security Algorithm Suite", August
+              2015,
+              <https://web.archive.org/web/20220218193742/https://apps.nsa.gov/
+              iaarchive/programs/iad-initiatives/cnsa-suite.cfm>.
+
+   [NSA.Immediate.PQ]
+              National Security Agency/Central Security Service, "NSA
+              Advises Immediate Transition to Post-Quantum Cryptography
+              to Protect National Security Systems", December 2026,
+              <https://www.nsa.gov/Press-Room/Press-Releases-Statements/
+              Press-Release-View/Article/4662430/nsa-advises-immediate-
+              transition-to-post-quantum-cryptography-to-protect-
+              nation/>.
+
+   [NSA.PQ.Actions]
+              National Security Agency | Cybersecurity Advisory,
+              "Immediate Actions to Push Toward Post-Quantum", December
+              2026, <https://media.defense.gov/2026/Dec/01/2004039413/-
+              1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF>.
+
+   [RFC9964]  Prorock, M. and O. Steele, "ML-DSA for JSON Object Signing
+              and Encryption (JOSE) and CBOR Object Signing and
+              Encryption (COSE)", RFC 9964, DOI 10.17487/RFC9964, May
+              2026, <https://www.rfc-editor.org/rfc/rfc9964>.
+
+Acknowledgments
+
+   This work was supported by Fondazione Bruno Kessler (FBK).
+
+Document History
+
+   -00
+
+   *  Initial individual draft.
+
+Authors' Addresses
+
+   Michael B. Jones
+   Self-Issued Consulting
+   United States
+   Email: michael_b_jones@hotmail.com
+   URI:   https://self-issued.info/
+
+
+   John Bradley
+   Yubico
+   Canada
+   Email: ve7jtb@ve7jtb.com
+
+
+   Orie Steele
+   Tradeverifyd
+   United States
+   Email: orie@or13.io
