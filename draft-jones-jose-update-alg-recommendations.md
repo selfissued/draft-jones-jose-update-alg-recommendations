@@ -2,7 +2,7 @@
 title: "Updating JOSE and COSE Algorithm Recommendations"
 abbrev: "Updating JOSE & COSE Alg Recommendations"
 category: std
-updates: 7518, 7519, 8037, 8230, 8812, 9053, 9864
+updates: 7518, 7519, 8037, 8812, 9053, 9864
 
 docname: draft-jones-jose-update-alg-recommendations-latest
 submissiontype: IETF
@@ -48,7 +48,6 @@ normative:
   RFC7519:
   RFC8032:
   RFC8037:
-  RFC8230:
   RFC8812:
   RFC9053:
   RFC9864:
@@ -130,10 +129,9 @@ CBOR Object Signing and Encryption (COSE)
 that have been determined to have been weakened since their initial registrations.
 It also updates key size requirements for specific algorithms.
 
-This specification updates RFCs 7518, 7519, 8037, 8230, 8812, 9053, and 9864
+This specification updates RFCs 7518, 7519, 8037, 8812, 9053, and 9864
 by deprecating algorithms and elliptic curves defined and used by them
 that are no longer recommended for use
-and raising the minimum RSA modulus size
 according to current guidance by government and industry bodies.
 
 --- middle
@@ -156,7 +154,6 @@ CBOR Object Signing and Encryption (COSE)
 algorithms and elliptic curves
 that have been determined to have been weakened since their initial registrations
 or are no longer considered fit for purpose by pertinent authorities.
-It also raises the minimum RSA modulus size.
 
 This specification is about what to no longer do.
 Making recommendations about what to do instead,
@@ -261,45 +258,6 @@ ECDH key agreement using the P-256 curve.
 {{RFC8037}} and {{RFC9053}} define how to perform
 ECDH key agreement using the X25519 curve.
 Performing ECDH with either of these now deprecated curves is likewise deprecated.
-
-
-# Requiring RSA Modulus of at Least 3072 Bits {#rsa3k}
-
-For all uses of RSA algorithms in {{RFC7518}}, {{RFC8230}}, and {{RFC8812}},
-the specifications include the requirement:
-
-{:quote}
-> A key of size 2048 bits or larger MUST be used with these algorithms.
-
-This specification replaces that requirement in all cases with:
-
-{:quote}
-> A modulus of size 3072 bits or larger MUST be used with these algorithms.
-
-This change is informed by the guidance in {{NSA.CNSA.2015}} and {{NSA.PQ.Actions}}.
-
-Note also that {{I-D.ietf-jose-deprecate-none-rsa15}} is deprecating "RSA1_5"
-and this draft does not change that.
-
-## Updating RFC 8230 Strength Comparison
-
-This paragraph in {{Section 6.1 of RFC8230}} (Key Size Security Considerations):
-
-{:quote}
-> A key size of 2048 bits or larger MUST be used with these algorithms.
-> This key size corresponds roughly to the same strength as provided by
-> a 128-bit symmetric encryption algorithm.  Implementations SHOULD be
-> able to encrypt and decrypt with modulus between 2048 and 16K bits in length.
-> Applications can impose additional restrictions on the length of the modulus.
-
-is replaced by the following paragraph:
-
-{:quote}
-> A modulus of size 3072 bits or larger MUST be used with these algorithms.
-> This corresponds roughly to the same strength as provided by
-> a 128-bit symmetric encryption algorithm.  Implementations SHOULD be
-> able to encrypt and decrypt with a modulus between 3072 and 16K bits in length.
-> Applications can impose additional restrictions on the length of the modulus.
 
 
 # Security Considerations {#security}
