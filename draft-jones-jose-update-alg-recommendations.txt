@@ -4,11 +4,11 @@
 
 Javascript Object Signing and Encryption                     M. B. Jones
 Internet-Draft                                    Self-Issued Consulting
-Updates: 7518, 7519, 8037, 8230, 8812, 9053,                  J. Bradley
-         9864 (if approved)                                       Yubico
+Updates: 7518, 7519, 8037, 8812, 9053, 9864 (if               J. Bradley
+         approved)                                                Yubico
 Intended status: Standards Track                               O. Steele
-Expires: 9 June 2027                                        Tradeverifyd
-                                                         6 December 2026
+Expires: 10 June 2027                                       Tradeverifyd
+                                                         7 December 2026
 
 
             Updating JOSE and COSE Algorithm Recommendations
@@ -24,11 +24,10 @@ Abstract
    since their initial registrations.  It also updates key size
    requirements for specific algorithms.
 
-   This specification updates RFCs 7518, 7519, 8037, 8230, 8812, 9053,
-   and 9864 by deprecating algorithms and elliptic curves defined and
-   used by them that are no longer recommended for use and raising the
-   minimum RSA modulus size according to current guidance by government
-   and industry bodies.
+   This specification updates RFCs 7518, 7519, 8037, 8812, 9053, and
+   9864 by deprecating algorithms and elliptic curves defined and used
+   by them that are no longer recommended for use according to current
+   guidance by government and industry bodies.
 
 About This Document
 
@@ -66,7 +65,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 9 June 2027.
+   This Internet-Draft will expire on 10 June 2027.
 
 Copyright Notice
 
@@ -97,14 +96,12 @@ Table of Contents
      4.3.  Ed25519 Curve
      4.4.  X25519 Curve
    5.  ECDH and Deprecated Elliptic Curves
-   6.  Requiring RSA Modulus of at Least 3072 Bits
-     6.1.  Updating RFC 8230 Strength Comparison
-   7.  Security Considerations
-     7.1.  Threats and Urgencies
-   8.  IANA Considerations
-   9.  References
-     9.1.  Normative References
-     9.2.  Informative References
+   6.  Security Considerations
+     6.1.  Threats and Urgencies
+   7.  IANA Considerations
+   8.  References
+     8.1.  Normative References
+     8.2.  Informative References
    Acknowledgments
    Document History
    Authors' Addresses
@@ -124,8 +121,7 @@ Table of Contents
    Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)
    algorithms and elliptic curves that have been determined to have been
    weakened since their initial registrations or are no longer
-   considered fit for purpose by pertinent authorities.  It also raises
-   the minimum RSA modulus size.
+   considered fit for purpose by pertinent authorities.
 
    This specification is about what to no longer do.  Making
    recommendations about what to do instead, such as recommending the
@@ -279,54 +275,14 @@ Table of Contents
    ECDH with either of these now deprecated curves is likewise
    deprecated.
 
-6.  Requiring RSA Modulus of at Least 3072 Bits
-
-   For all uses of RSA algorithms in [RFC7518], [RFC8230], and
-   [RFC8812], the specifications include the requirement:
-
-   |  A key of size 2048 bits or larger MUST be used with these
-   |  algorithms.
-
-   This specification replaces that requirement in all cases with:
-
-   |  A modulus of size 3072 bits or larger MUST be used with these
-   |  algorithms.
-
-   This change is informed by the guidance in [NSA.CNSA.2015] and
-   [NSA.PQ.Actions].
-
-   Note also that [I-D.ietf-jose-deprecate-none-rsa15] is deprecating
-   "RSA1_5" and this draft does not change that.
-
-6.1.  Updating RFC 8230 Strength Comparison
-
-   This paragraph in Section 6.1 of [RFC8230] (Key Size Security
-   Considerations):
-
-   |  A key size of 2048 bits or larger MUST be used with these
-   |  algorithms.  This key size corresponds roughly to the same
-   |  strength as provided by a 128-bit symmetric encryption algorithm.
-   |  Implementations SHOULD be able to encrypt and decrypt with modulus
-   |  between 2048 and 16K bits in length.  Applications can impose
-   |  additional restrictions on the length of the modulus.
-
-   is replaced by the following paragraph:
-
-   |  A modulus of size 3072 bits or larger MUST be used with these
-   |  algorithms.  This corresponds roughly to the same strength as
-   |  provided by a 128-bit symmetric encryption algorithm.
-   |  Implementations SHOULD be able to encrypt and decrypt with a
-   |  modulus between 3072 and 16K bits in length.  Applications can
-   |  impose additional restrictions on the length of the modulus.
-
-7.  Security Considerations
+6.  Security Considerations
 
    All of the deprecations and changes made by this specification are
    motivated by the security considerations and requirements described
    by the documents providing rationale informing the deprecations and
    changes.
 
-7.1.  Threats and Urgencies
+6.1.  Threats and Urgencies
 
    Some of the threats facing these algorithms, ranked by urgency, are:
 
@@ -343,7 +299,7 @@ Table of Contents
        a time and within their lifetime, and so are less urgent unless
        specific threats to particular uses are anticipated.
 
-8.  IANA Considerations
+7.  IANA Considerations
 
    The JOSE Implementation Requirements fields in the [IANA.JOSE]
    registries "JSON Web Signature and Encryption Algorithms" and "JSON
@@ -358,9 +314,9 @@ Table of Contents
    Also, please add this RFC (once approved) to each changed row's
    Reference field so readers can trace the new status.
 
-9.  References
+8.  References
 
-9.1.  Normative References
+8.1.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -389,11 +345,6 @@ Table of Contents
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
-   [RFC8230]  Jones, M., "Using RSA Algorithms with CBOR Object Signing
-              and Encryption (COSE) Messages", RFC 8230,
-              DOI 10.17487/RFC8230, September 2017,
-              <https://www.rfc-editor.org/rfc/rfc8230>.
-
    [RFC8812]  Jones, M., "CBOR Object Signing and Encryption (COSE) and
               JSON Object Signing and Encryption (JOSE) Registrations
               for Web Authentication (WebAuthn) Algorithms", RFC 8812,
@@ -410,7 +361,7 @@ Table of Contents
               DOI 10.17487/RFC9864, October 2025,
               <https://www.rfc-editor.org/rfc/rfc9864>.
 
-9.2.  Informative References
+8.2.  Informative References
 
    [Anthropic.OpenAI.Advances]
               Anthropic and OpenAI, "Joint statement from Anthropic and
