@@ -1,0 +1,185 @@
+{
+  "magic": "E!vIA5L86J2I",
+  "timestamp": "2026-12-08T08:57:34.769268+00:00",
+  "repo": "selfissued/draft-jones-jose-update-alg-recommendations",
+  "labels": [
+    {
+      "name": "accessibility",
+      "description": "Barrier affecting people with disabilities",
+      "color": "f143ab"
+    },
+    {
+      "name": "bug",
+      "description": "Something isn't working",
+      "color": "d73a4a"
+    },
+    {
+      "name": "documentation",
+      "description": "Improvements or additions to documentation",
+      "color": "0075ca"
+    },
+    {
+      "name": "duplicate",
+      "description": "This issue or pull request already exists",
+      "color": "cfd3d7"
+    },
+    {
+      "name": "enhancement",
+      "description": "New feature or request",
+      "color": "a2eeef"
+    },
+    {
+      "name": "good first issue",
+      "description": "Good for newcomers",
+      "color": "7057ff"
+    },
+    {
+      "name": "help wanted",
+      "description": "Extra attention is needed",
+      "color": "008672"
+    },
+    {
+      "name": "invalid",
+      "description": "This doesn't seem right",
+      "color": "e4e669"
+    },
+    {
+      "name": "question",
+      "description": "Further information is requested",
+      "color": "d876e3"
+    },
+    {
+      "name": "wontfix",
+      "description": "This will not be worked on",
+      "color": "ffffff"
+    }
+  ],
+  "issues": [],
+  "pulls": [
+    {
+      "number": 1,
+      "id": "PR_kwDOWIXGdM8AAAABUoO5Og",
+      "title": "Address Orie's initial review comments",
+      "url": "https://github.com/selfissued/draft-jones-jose-update-alg-recommendations/pull/1",
+      "state": "MERGED",
+      "author": "selfissued",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Cc: @ve7jtb",
+      "createdAt": "2026-12-06T19:14:46Z",
+      "updatedAt": "2026-12-06T20:04:10Z",
+      "baseRepository": "selfissued/draft-jones-jose-update-alg-recommendations",
+      "baseRefName": "main",
+      "baseRefOid": "371a6bf087741f6838c56478e6a2708a83d6e011",
+      "headRepository": "selfissued/draft-jones-jose-update-alg-recommendations",
+      "headRefName": "mbj-orie-1",
+      "headRefOid": "a2cfbfa08431ea32a7ce288f3385719d7b3f5027",
+      "closedAt": "2026-12-06T20:04:10Z",
+      "mergedAt": "2026-12-06T20:04:10Z",
+      "mergedBy": "selfissued",
+      "mergeCommit": {
+        "oid": "b596cea53d2b4cbf78825c8685a29d3b93cd9e54"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWIXGdM8AAAABck13wQ",
+          "commit": {
+            "abbreviatedOid": "a2cfbfa"
+          },
+          "author": "OR13",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-06T19:20:05Z",
+          "updatedAt": "2026-12-06T19:20:05Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "id": "PR_kwDOWIXGdM8AAAABUpE7PA",
+      "title": "Discuss threats and urgencies",
+      "url": "https://github.com/selfissued/draft-jones-jose-update-alg-recommendations/pull/2",
+      "state": "MERGED",
+      "author": "selfissued",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "Add discussion of threats and urgencies suggested by @andmoro to the Security Considerations.\n\nCc: @ve7jtb",
+      "createdAt": "2026-12-06T20:43:27Z",
+      "updatedAt": "2026-12-06T21:17:22Z",
+      "baseRepository": "selfissued/draft-jones-jose-update-alg-recommendations",
+      "baseRefName": "main",
+      "baseRefOid": "b596cea53d2b4cbf78825c8685a29d3b93cd9e54",
+      "headRepository": "selfissued/draft-jones-jose-update-alg-recommendations",
+      "headRefName": "mbj-threats-urgencies",
+      "headRefOid": "d6a18966c1a8bf0cd0fe74733f023f3427de55ae",
+      "closedAt": "2026-12-06T21:17:22Z",
+      "mergedAt": "2026-12-06T21:17:22Z",
+      "mergedBy": "selfissued",
+      "mergeCommit": {
+        "oid": "76b28766d544d839fe3b39e38a13e5e081f9991d"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOWIXGdM8AAAABclTmTg",
+          "commit": {
+            "abbreviatedOid": "d6a1896"
+          },
+          "author": "OR13",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-06T20:46:57Z",
+          "updatedAt": "2026-12-06T20:46:57Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOWIXGdM8AAAABclX9rA",
+          "commit": {
+            "abbreviatedOid": "d6a1896"
+          },
+          "author": "andmoro",
+          "authorAssociation": "NONE",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-06T21:04:09Z",
+          "updatedAt": "2026-12-06T21:04:09Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "id": "PR_kwDOWIXGdM8AAAABUuOTJQ",
+      "title": "Remove changes to RSA algorithms",
+      "url": "https://github.com/selfissued/draft-jones-jose-update-alg-recommendations/pull/3",
+      "state": "MERGED",
+      "author": "selfissued",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "@ve7jtb felt that debating the 3K RSA modulus size change would be a distraction from our immediate goals.",
+      "createdAt": "2026-12-07T05:48:07Z",
+      "updatedAt": "2026-12-07T06:11:28Z",
+      "baseRepository": "selfissued/draft-jones-jose-update-alg-recommendations",
+      "baseRefName": "main",
+      "baseRefOid": "76b28766d544d839fe3b39e38a13e5e081f9991d",
+      "headRepository": "selfissued/draft-jones-jose-update-alg-recommendations",
+      "headRefName": "mbj-pull-rsa-changes",
+      "headRefOid": "28ddefb065f0bf34b83c8a82323010336460f305",
+      "closedAt": "2026-12-07T06:11:28Z",
+      "mergedAt": "2026-12-07T06:11:28Z",
+      "mergedBy": "selfissued",
+      "mergeCommit": {
+        "oid": "0361af7b9535242794506079941041b049d5e728"
+      },
+      "comments": [],
+      "reviews": []
+    }
+  ]
+}
