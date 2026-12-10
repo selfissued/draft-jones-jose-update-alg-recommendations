@@ -7,8 +7,8 @@ Internet-Draft                                    Self-Issued Consulting
 Updates: 7518, 7519, 8037, 8812, 9053, 9864 (if               J. Bradley
          approved)                                                Yubico
 Intended status: Standards Track                               O. Steele
-Expires: 10 June 2027                                       Tradeverifyd
-                                                         7 December 2026
+Expires: 13 June 2027                                       Tradeverifyd
+                                                        10 December 2026
 
 
             Updating JOSE and COSE Algorithm Recommendations
@@ -65,7 +65,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 10 June 2027.
+   This Internet-Draft will expire on 13 June 2027.
 
 Copyright Notice
 
@@ -90,18 +90,21 @@ Table of Contents
        3.1.1.  Removing RFC 7519 Recommendation for ES256
      3.2.  ECDSA with secp256k1
      3.3.  EdDSA with Ed25519
+     3.4.  ECDSA with BrainpoolP256r1 and BrainpoolP320r1
    4.  Deprecated Elliptic Curves
      4.1.  P-256 Curve
      4.2.  secp256k1 Curve
      4.3.  Ed25519 Curve
      4.4.  X25519 Curve
+     4.5.  BrainpoolP256r1 and BrainpoolP320r1 Curves
    5.  ECDH and Deprecated Elliptic Curves
-   6.  Security Considerations
-     6.1.  Threats and Urgencies
-   7.  IANA Considerations
-   8.  References
-     8.1.  Normative References
-     8.2.  Informative References
+   6.  Notes on Other Uses of the Algorithms
+   7.  Security Considerations
+     7.1.  Threats and Urgencies
+   8.  IANA Considerations
+   9.  References
+     9.1.  Normative References
+     9.2.  Informative References
    Acknowledgments
    Document History
    Authors' Addresses
@@ -163,15 +166,15 @@ Table of Contents
 
 3.1.1.  Removing RFC 7519 Recommendation for ES256
 
-   This sentence is removed from Section 8 of [RFC7519] (Implementation
+   This statement is removed from Section 8 of [RFC7519] (Implementation
    Requirements):
 
-   |  It is RECOMMENDED that implementations also support RSASSA-
-   |  PKCS1-v1_5 with the SHA-256 hash algorithm ("RS256") and ECDSA
+   |  It is RECOMMENDED that implementations also support ... ECDSA
    |  using the P-256 curve and the SHA-256 hash algorithm ("ES256").
 
-   Note that the removal of the "RS256" recommendation aligns with
-   [I-D.ietf-jose-deprecate-none-rsa15].
+   Note that the recommendation to support RSASSA-PKCS1-v1_5 with the
+   SHA-256 hash algorithm ("RS256") that occurs in the same sentence is
+   not removed.
 
 3.2.  ECDSA with secp256k1
 
@@ -204,6 +207,21 @@ Table of Contents
 
                                   Table 3
 
+3.4.  ECDSA with BrainpoolP256r1 and BrainpoolP320r1
+
+    +==========+===========+=============================+===========+
+    | Registry | Algorithm | Algorithm Description       | Reference |
+    |          | Name      |                             |           |
+    +==========+===========+=============================+===========+
+    | COSE     | ESB256    | ECDSA using BrainpoolP256r1 | [RFC9864] |
+    |          |           | curve and SHA-256           |           |
+    +----------+-----------+-----------------------------+-----------+
+    | COSE     | ESB320    | ECDSA using BrainpoolP320r1 | [RFC9864] |
+    |          |           | curve and SHA-384           |           |
+    +----------+-----------+-----------------------------+-----------+
+
+                                 Table 4
+
 4.  Deprecated Elliptic Curves
 
    This section deprecates specific elliptic curves for use with COSE
@@ -226,7 +244,7 @@ Table of Contents
         |          |            | known as secp256r1 |           |
         +----------+------------+--------------------+-----------+
 
-                                 Table 4
+                                 Table 5
 
 4.2.  secp256k1 Curve
 
@@ -238,7 +256,7 @@ Table of Contents
        | COSE     | secp256k1  | SECG secp256k1 curve | [RFC8812] |
        +----------+------------+----------------------+-----------+
 
-                                 Table 5
+                                 Table 6
 
 4.3.  Ed25519 Curve
 
@@ -252,7 +270,7 @@ Table of Contents
         |          |            | EdDSA only          |           |
         +----------+------------+---------------------+-----------+
 
-                                  Table 6
+                                  Table 7
 
 4.4.  X25519 Curve
 
@@ -264,7 +282,23 @@ Table of Contents
     | COSE     | X25519     | X25519 for use w/ ECDH only | [RFC9053] |
     +----------+------------+-----------------------------+-----------+
 
-                                  Table 7
+                                  Table 8
+
+4.5.  BrainpoolP256r1 and BrainpoolP320r1 Curves
+
+    +==========+=================+===================+===============+
+    | Registry | Curve Name      | Curve Description | Reference     |
+    +==========+=================+===================+===============+
+    | COSE     | brainpoolp256r1 | BrainpoolP256r1   | [ISO.18013-5] |
+    +----------+-----------------+-------------------+---------------+
+    | COSE     | brainpoolp320r1 | BrainpoolP320r1   | [ISO.18013-5] |
+    +----------+-----------------+-------------------+---------------+
+
+                                 Table 9
+
+   Note that the change controller for these Brainpool curve
+   registrations is ISO/IEC JTC 1/SC 17/WG 10, therefore coordination to
+   make these changes would be required.
 
 5.  ECDH and Deprecated Elliptic Curves
 
@@ -275,19 +309,29 @@ Table of Contents
    ECDH with either of these now deprecated curves is likewise
    deprecated.
 
-6.  Security Considerations
+6.  Notes on Other Uses of the Algorithms
+
+   Some of the deprecated algorithms are also used as components of
+   composite algorithms, such as those defined by
+   [I-D.ietf-jose-pq-composite-sigs], and HPKE [I-D.ietf-hpke-hpke]
+   algorithms, such as those defined by [I-D.ietf-jose-hpke-pq-pqt] and
+   [I-D.ietf-cose-hpke].  It is a working group decision whether to
+   remove such uses from working group drafts before their completion.
+   This specification does not attempt to do so.
+
+7.  Security Considerations
 
    All of the deprecations and changes made by this specification are
    motivated by the security considerations and requirements described
    by the documents providing rationale informing the deprecations and
    changes.
 
-6.1.  Threats and Urgencies
+7.1.  Threats and Urgencies
 
    Some of the threats facing these algorithms, ranked by urgency, are:
 
    1.  Future attack improvements can expose encrypted traffic recorded
-       today ("store now, encrypt later"), therefore key agreement
+       today ("store now, decrypt later"), therefore key agreement
        (ECDH) is the most urgent.
 
    2.  Long-lived signing keys (e.g., CA, trust anchor, or issuer keys)
@@ -299,7 +343,7 @@ Table of Contents
        a time and within their lifetime, and so are less urgent unless
        specific threats to particular uses are anticipated.
 
-7.  IANA Considerations
+8.  IANA Considerations
 
    The JOSE Implementation Requirements fields in the [IANA.JOSE]
    registries "JSON Web Signature and Encryption Algorithms" and "JSON
@@ -314,9 +358,9 @@ Table of Contents
    Also, please add this RFC (once approved) to each changed row's
    Reference field so readers can trace the new status.
 
-8.  References
+9.  References
 
-8.1.  Normative References
+9.1.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -361,7 +405,7 @@ Table of Contents
               DOI 10.17487/RFC9864, October 2025,
               <https://www.rfc-editor.org/rfc/rfc9864>.
 
-8.2.  Informative References
+9.2.  Informative References
 
    [Anthropic.OpenAI.Advances]
               Anthropic and OpenAI, "Joint statement from Anthropic and
@@ -374,12 +418,35 @@ Table of Contents
               December 2026, <https://blog.google/security/keeping-
               https-connections-safe-in-chrome/>.
 
-   [I-D.ietf-jose-deprecate-none-rsa15]
-              Madden, N., "JOSE: Deprecate 'none' and 'RSA1_5'", Work in
-              Progress, Internet-Draft, draft-ietf-jose-deprecate-none-
-              rsa15-08, 1 November 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-jose-
-              deprecate-none-rsa15-08>.
+   [I-D.ietf-cose-hpke]
+              Tschofenig, H., Jones, M. B., Steele, O., Daisuke, A., and
+              L. Lundblade, "Use of Hybrid Public-Key Encryption (HPKE)
+              with CBOR Object Signing and Encryption (COSE)", Work in
+              Progress, Internet-Draft, draft-ietf-cose-hpke-27, 12
+              September 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-cose-hpke-27>.
+
+   [I-D.ietf-hpke-hpke]
+              Barnes, R., Bhargavan, K., Lipp, B., and C. A. Wood,
+              "Hybrid Public Key Encryption", Work in Progress,
+              Internet-Draft, draft-ietf-hpke-hpke-06, 28 October 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-hpke-
+              hpke-06>.
+
+   [I-D.ietf-jose-hpke-pq-pqt]
+              Skokan, F., Campbell, B., Tschofenig, H., and T. Reddy.K,
+              "JOSE HPKE PQ & PQ/T Algorithm Registrations", Work in
+              Progress, Internet-Draft, draft-ietf-jose-hpke-pq-pqt-02,
+              25 October 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-jose-hpke-pq-pqt-02>.
+
+   [I-D.ietf-jose-pq-composite-sigs]
+              Prabel, L., Shuzhou, S., Gray, J., and T. Reddy.K, "PQ/T
+              Hybrid Composite Signatures for JOSE and COSE", Work in
+              Progress, Internet-Draft, draft-ietf-jose-pq-composite-
+              sigs-07, 23 November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-ietf-jose-pq-
+              composite-sigs-07>.
 
    [IANA.COSE]
               IANA, "CBOR Object Signing and Encryption (COSE)", n.d.,
@@ -388,6 +455,13 @@ Table of Contents
    [IANA.JOSE]
               IANA, "JSON Object Signing and Encryption (JOSE)", n.d.,
               <https://www.iana.org/assignments/jose>.
+
+   [ISO.18013-5]
+              ISO/IEC JTC 1/SC 17 Cards and security devices for
+              personal identification, "ISO/IEC 18013-5:2021 Personal
+              identification — ISO-compliant driving license — Part 5:
+              Mobile driving license (mDL) application", 2021,
+              <https://www.iso.org/standard/69084.html>.
 
    [NIST.PQC] National Institute of Standards, Computer Security
               Research Center, "Post-Quantum Cryptography", December
@@ -428,12 +502,23 @@ Table of Contents
 
 Acknowledgments
 
-   The authors wish to thank Andrea Moro for his contributions to the
-   specification.
+   The authors wish to thank Andrea Moro and Alessandro Tomasi for their
+   contributions to the specification.
 
    This work was supported by Fondazione Bruno Kessler (FBK).
 
 Document History
+
+   -01
+
+   *  Corrected unintentional removal of recommendation for RS256 from
+      JWT.
+
+   *  Corrected "store now, decrypt later".
+
+   *  Deprecate use of BrainpoolP256r1 and BrainpoolP320r1.
+
+   *  Added notes on composite and HPKE uses of the algorithms.
 
    -00
 
