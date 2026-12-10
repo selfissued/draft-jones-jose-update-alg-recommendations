@@ -54,7 +54,10 @@ normative:
 
 informative:
   RFC9964:
-  I-D.ietf-jose-deprecate-none-rsa15:
+  I-D.ietf-jose-pq-composite-sigs:
+  I-D.ietf-jose-hpke-pq-pqt:
+  I-D.ietf-cose-hpke:
+  I-D.ietf-hpke-hpke:
 
   IANA.JOSE:
      author:
@@ -116,6 +119,14 @@ informative:
      title: Keeping HTTPS Connections Safe in Chrome
      target: https://blog.google/security/keeping-https-connections-safe-in-chrome/
      date: December 3, 2026
+
+  ISO.18013-5:
+     author:
+        org: ISO/IEC JTC 1/SC 17 Cards and security devices for personal identification
+     title: "ISO/IEC 18013-5:2021 Personal identification — ISO-compliant driving license — Part 5: Mobile driving license (mDL) application"
+     target: https://www.iso.org/standard/69084.html
+     date: 2021
+
 
 ...
 
@@ -185,15 +196,14 @@ In the tables,
 
 ### Removing RFC 7519 Recommendation for ES256
 
-This sentence is removed from {{Section 8 of RFC7519}} (Implementation Requirements):
+This statement is removed from {{Section 8 of RFC7519}} (Implementation Requirements):
 
 {:quote}
-> It is RECOMMENDED that implementations also support
-> RSASSA-PKCS1-v1_5 with the SHA-256 hash algorithm ("RS256") and
+> It is RECOMMENDED that implementations also support ...
 > ECDSA using the P-256 curve and the SHA-256 hash algorithm ("ES256").
 
-Note that the removal of the "RS256" recommendation aligns with
-{{I-D.ietf-jose-deprecate-none-rsa15}}.
+Note that the recommendation to support RSASSA-PKCS1-v1_5 with the SHA-256 hash algorithm ("RS256")
+that occurs in the same sentence is not removed.
 
 ## ECDSA with secp256k1
 
@@ -208,6 +218,13 @@ Note that the removal of the "RS256" recommendation aligns with
 |----------|----------------|-----------------------|-----------|
 | JOSE | Ed25519 | EdDSA using the Ed25519 parameter set in Section 5.1 of {{RFC8032}} | {{RFC9864}} |
 | COSE | Ed25519 | EdDSA using the Ed25519 parameter set in Section 5.1 of {{RFC8032}} | {{RFC9864}} |
+
+## ECDSA with BrainpoolP256r1 and BrainpoolP320r1
+
+| Registry | Algorithm Name | Algorithm Description | Reference |
+|----------|----------------|-----------------------|-----------|
+| COSE | ESB256 | ECDSA using BrainpoolP256r1 curve and SHA-256 | {{RFC9864}} |
+| COSE | ESB320 | ECDSA using BrainpoolP320r1 curve and SHA-384 | {{RFC9864}} |
 
 
 # Deprecated Elliptic Curves {#curves}
@@ -249,6 +266,16 @@ In the tables,
 | JOSE | X25519 | X25519 function key pairs | {{RFC8037}} |
 | COSE | X25519 | X25519 for use w/ ECDH only | {{RFC9053}} |
 
+## BrainpoolP256r1 and BrainpoolP320r1 Curves
+
+| Registry | Curve Name | Curve Description | Reference |
+|----------|------------|-------------------|-----------|
+| COSE | brainpoolp256r1 | BrainpoolP256r1 | {{ISO.18013-5}} |
+| COSE | brainpoolp320r1 | BrainpoolP320r1 | {{ISO.18013-5}} |
+
+Note that the change controller for these Brainpool curve registrations is
+ISO/IEC JTC 1/SC 17/WG 10,
+therefore coordination to make these changes would be required.
 
 # ECDH and Deprecated Elliptic Curves {#ecdh}
 
@@ -258,6 +285,18 @@ ECDH key agreement using the P-256 curve.
 {{RFC8037}} and {{RFC9053}} define how to perform
 ECDH key agreement using the X25519 curve.
 Performing ECDH with either of these now deprecated curves is likewise deprecated.
+
+
+# Notes on Other Uses of the Algorithms
+
+Some of the deprecated algorithms are also used as components of
+composite algorithms,
+such as those defined by {{I-D.ietf-jose-pq-composite-sigs}},
+and HPKE {{I-D.ietf-hpke-hpke}} algorithms,
+such as those defined by {{I-D.ietf-jose-hpke-pq-pqt}} and {{I-D.ietf-cose-hpke}}.
+It is a working group decision whether to remove such uses
+from working group drafts before their completion.
+This specification does not attempt to do so.
 
 
 # Security Considerations {#security}
@@ -271,7 +310,7 @@ the documents providing rationale informing the deprecations and changes.
 Some of the threats facing these algorithms, ranked by urgency, are:
 
 1. Future attack improvements can expose encrypted traffic recorded today
-   ("store now, encrypt later"),
+   ("store now, decrypt later"),
    therefore key agreement (ECDH) is the most urgent.
 
 2. Long-lived signing keys (e.g., CA, trust anchor, or issuer keys) come next.
@@ -307,13 +346,22 @@ so readers can trace the new status.
 
 The authors wish to thank
 Andrea Moro
-for his contributions to the specification.
+and
+Alessandro Tomasi
+for their contributions to the specification.
 
 This work was supported by Fondazione Bruno Kessler (FBK).
 
 
 # Document History
 {: numbered="false"}
+
+-01
+
+* Corrected unintentional removal of recommendation for RS256 from JWT.
+* Corrected "store now, decrypt later".
+* Deprecate use of BrainpoolP256r1 and BrainpoolP320r1.
+* Added notes on composite and HPKE uses of the algorithms.
 
 -00
 
