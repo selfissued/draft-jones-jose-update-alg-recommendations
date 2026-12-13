@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-10T11:58:38.336885+00:00",
+  "timestamp": "2026-12-13T10:43:09.417025+00:00",
   "repo": "selfissued/draft-jones-jose-update-alg-recommendations",
   "labels": [
     {
@@ -186,24 +186,26 @@
       "id": "PR_kwDOWIXGdM8AAAABVoFJEg",
       "title": "Apply initial feedback and corrections",
       "url": "https://github.com/selfissued/draft-jones-jose-update-alg-recommendations/pull/4",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "selfissued",
       "authorAssociation": "OWNER",
       "assignees": [],
       "labels": [],
       "body": "Cc: @wry-run",
       "createdAt": "2026-12-10T02:31:20Z",
-      "updatedAt": "2026-12-10T02:40:57Z",
+      "updatedAt": "2026-12-10T16:37:05Z",
       "baseRepository": "selfissued/draft-jones-jose-update-alg-recommendations",
       "baseRefName": "main",
       "baseRefOid": "0361af7b9535242794506079941041b049d5e728",
       "headRepository": "selfissued/draft-jones-jose-update-alg-recommendations",
       "headRefName": "mbj-first-feedback",
       "headRefOid": "394f778ae1d709a206985473f7d6c939ea218622",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "closedAt": "2026-12-10T16:37:05Z",
+      "mergedAt": "2026-12-10T16:37:05Z",
+      "mergedBy": "selfissued",
+      "mergeCommit": {
+        "oid": "318808f150f2658a06f618ba837bfd8db4106657"
+      },
       "comments": [],
       "reviews": [
         {
